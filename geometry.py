@@ -25,7 +25,7 @@ class Edge:
     vertex : Vertex
     direction : str
     
-    def __post_init__ù(self):
+    def __post_init__(self):
         if self.suit not in SUITS:
             raise ValueError(f"direction NOT valid: {self.suit!r}, direction allowed: {SUITS}")
 
@@ -49,8 +49,8 @@ class Torus:
     def star(self, vertex):
         edge_right = Edge(vertex, 'right')
         edge_up = Edge(vertex, 'up')
-        edge_left = Edge(self.vertex_shift(vertex, -1, 0), 'right')
-        edge_down = Edge(self.vertex_down(vertex, 0, -1), 'up')
+        edge_left = Edge(self.vertex_shift(vertex, 0, -1), 'right')
+        edge_down = Edge(self.vertex_shift(vertex, -1, 0), 'up')
         return [edge_down, edge_left, edge_right, edge_up]
     
     def boundary(self, face):
