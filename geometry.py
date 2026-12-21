@@ -25,7 +25,7 @@ class Edge:
     vertex : Vertex
     direction : str
     
-    def post_init(self):
+    def __post_init__ù(self):
         if self.suit not in SUITS:
             raise ValueError(f"direction NOT valid: {self.suit!r}, direction allowed: {SUITS}")
 
@@ -43,20 +43,19 @@ class Torus:
         self.edges = [Edge(v, d) for v, d in product(self.vertices, ['right', 'up'])]
         self.faces = [Face(v) for v in self.vertices]
         
-    def vertex_left(self, vertex):
-        return Vertex(vertex.row, (vertex.col -1) % self.width)
+    def vertex_shift(self, vertex, drow, dcol):
+        return Vertex((vertex.row + drow) % self.height, (vertex.col + dcol) % self.width)
     
-    def vertex_down(self, vertex):
-        return Vertex((vertex.row -1) % self.height, vertex.col)
-        
     def star(self, vertex):
         edge_right = Edge(vertex, 'right')
         edge_up = Edge(vertex, 'up')
-        edge_left = Edge(self.vertex_left(vertex), 'right')
-        edge_down = Edge(self.vertex_down(vertex), 'up')
+        edge_left = Edge(self.vertex_shift(vertex, -1, 0), 'right')
+        edge_down = Edge(self.vertex_down(vertex, 0, -1), 'up')
         return [edge_down, edge_left, edge_right, edge_up]
     
     def boundary(self, face):
-        edge_right = Edge(face.vertex, 'right')
-        edge_up = Edge(face.vertex, 'up')
-        edge_left = Edge()
+        edge_down = Edge(face.vertex, 'right')
+        edge_left = Edge(face.vertex, 'up')
+        edge_up = Edge(self.vertex_shift(face.vertex, 1, 0), 'right')
+        edge_right = Edge(self.vertex_shift(face.vertex, 0, 1), 'up')
+        return [edge_down, edge_left, edge_right, edge_up]
