@@ -1,4 +1,3 @@
-import numpy as np
 from itertools import product
 from dataclasses import dataclass
 
@@ -7,7 +6,7 @@ class Vertex:
     row : int
     col : int
 
-SUITS = ('right', 'up')
+DIRECTIONS = ('right', 'up')
 
 @dataclass(frozen=True)
 class Edge:
@@ -26,8 +25,8 @@ class Edge:
     direction : str
     
     def __post_init__(self):
-        if self.suit not in SUITS:
-            raise ValueError(f"direction NOT valid: {self.suit!r}, direction allowed: {SUITS}")
+        if self.direction not in DIRECTIONS:
+            raise ValueError(f"direction NOT valid: {self.direction!r}, direction allowed: {DIRECTIONS}")
 
 @dataclass(frozen=True)
 class Face:
