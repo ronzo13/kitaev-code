@@ -6,3 +6,4 @@ def star_operator(torus, vertex):
 
 def plaquette_operator(torus, face):
     return qp.prod(*[qp.PauliZ(edge) for edge in torus.boundary(face)])
+
