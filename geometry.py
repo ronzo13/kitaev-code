@@ -27,6 +27,9 @@ class Edge:
     def __post_init__(self):
         if self.direction not in DIRECTIONS:
             raise ValueError(f"direction NOT valid: {self.direction!r}, direction allowed: {DIRECTIONS}")
+    
+    def __str__(self):
+        return f"{self.direction} ({self.vertex.row},{self.vertex.col})"
 
 @dataclass(frozen=True)
 class Face:

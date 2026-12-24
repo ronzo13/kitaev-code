@@ -7,3 +7,14 @@ def star_operator(torus, vertex):
 def plaquette_operator(torus, face):
     return qp.prod(*[qp.PauliZ(edge) for edge in torus.boundary(face)])
 
+def state_prep(torus):
+    touched = set() # edges already touched that cannot be used as control qubits
+    for vertex in torus.vertices:
+        star = torus.star(vertex)
+        control = [edge for edge in star if edge not in touched]
+        if control:
+            qp.Hadamard(control[0])
+            for edge in star:
+                if edge != control[0]:
+                    qp.CNOT([control[0], edge])
+        touched.update(star)
