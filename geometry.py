@@ -1,12 +1,12 @@
 from itertools import product
 from dataclasses import dataclass
 
+DIRECTIONS = ('right', 'up')
+
 @dataclass(frozen=True)
 class Vertex:
     row : int
     col : int
-
-DIRECTIONS = ('right', 'up')
 
 @dataclass(frozen=True)
 class Edge:
@@ -61,3 +61,44 @@ class Torus:
         edge_up = Edge(self.vertex_shift(face.vertex, 1, 0), 'right')
         edge_right = Edge(self.vertex_shift(face.vertex, 0, 1), 'up')
         return [edge_down, edge_left, edge_right, edge_up]
+    
+    def path(self, start_vertex, steps):
+        position = start_vertex
+        edges = []
+        for step in steps:
+            if step == 'up':
+                edges.append(Edge(position, step))
+                position = self.vertex_shift(position, 1, 0)
+            elif step == 'down':
+                position = self.vertex_shift(position, -1, 0)
+                edges.append(Edge(position, 'up'))
+            elif step == 'left':
+                position = self.vertex_shift(position, 0, -1)
+                edges.append(Edge(position, 'right'))
+            elif step == 'right':
+                edges.append(Edge(position, step))
+                position = self.vertex_shift(position, 0, 1)
+            else:
+                raise ValueError(f"step NOT valid: {step!r}, steps allowed: 'up', 'down', 'left', 'right'")
+        return edges
+
+    def dual_path(self, start_face, steps):
+        position = start_face.vertex
+        edges = []
+        for step in steps:
+            edge_down, edge_left, edge_right, edge_up = self.boundary(Face(position))
+            if step == 'up':
+                edges.append(edge_up)
+                position = self.vertex_shift(position, 1, 0)
+            elif step == 'down':
+                edges.append(edge_down)
+                position = self.vertex_shift(position, -1, 0)
+            elif step == 'left':
+                edges.append(edge_left)
+                position = self.vertex_shift(position, 0, -1)
+            elif step == 'right':
+                edges.append(edge_right)
+                position = self.vertex_shift(position, 0, 1)
+            else:
+                raise ValueError(f"step NOT valid: {step!r}, steps allowed: 'up', 'down', 'left', 'right'")
+        return edges
