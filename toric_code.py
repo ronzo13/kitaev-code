@@ -1,5 +1,21 @@
 import pennylane as qp
-import geometry as gm
+import numpy as np
+
+def occupation_numbers(expvals):
+    """Convert the expectation values of a list of stabilizers into the
+    occupation numbers of the corresponding anyons:
+    - expectation value +1 -> occupation number 0 (no particle)
+    - expectation value -1 -> occupation number 1 (one particle)
+    """
+    return np.round((1 - np.array(expvals)) / 2).astype(int)
+
+def print_info(A, B):
+    energy = -np.sum(A) - np.sum(B)
+    ground_energy = -(len(A) + len(B))
+    print("Total energy:                 ", np.round(energy, 3))
+    print("Energy above the ground state:", np.round(energy - ground_energy, 3))
+    print("Electric charges (vertices):  ", occupation_numbers(A))
+    print("Magnetic vortices (faces):    ", occupation_numbers(B))
 
 def star_operator(torus, vertex):
     return qp.prod(*[qp.PauliX(edge) for edge in torus.star(vertex)])
